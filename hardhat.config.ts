@@ -1,11 +1,7 @@
-import path from 'path';
-import { HardhatUserConfig } from 'hardhat/types';
-// @ts-ignore
-import { accounts } from './test-wallets.js';
 import { COVERAGE_CHAINID, HARDHAT_CHAINID } from './helpers/constants';
 import { buildForkConfig } from './helper-hardhat-config';
 
-require('dotenv').config();
+import 'dotenv/config';
 
 import '@nomicfoundation/hardhat-toolbox';
 import 'hardhat-deploy';
@@ -14,7 +10,61 @@ import 'hardhat-contract-sizer';
 import 'hardhat-dependency-compiler';
 import '@nomicfoundation/hardhat-chai-matchers';
 
-import { DEFAULT_NAMED_ACCOUNTS } from '@aave/deploy-v3';
+type NamedAccountsMap = Record<string, { default: number | string }>;
+type WalletAccount = { secretKey: string; balance: string };
+type ExternalContractConfig = { artifacts: string; deploy: string };
+
+/**
+ * Loads test wallets from the JS fixture while preserving strict TS checks.
+ */
+const loadWalletAccounts = (): WalletAccount[] => {
+  const walletsModule = require('./test-wallets.js') as { accounts?: WalletAccount[] };
+  return Array.isArray(walletsModule.accounts) ? walletsModule.accounts : [];
+};
+
+/**
+ * Uses a local fallback when the optional deploy package is unavailable
+ * so editor/type-checking still works in vendored environments.
+ */
+const FALLBACK_NAMED_ACCOUNTS: NamedAccountsMap = {
+  deployer: { default: 0 },
+};
+
+/**
+ * Loads Aave's canonical named accounts when installed, otherwise falls back
+ * to a minimal deployer mapping to keep Hardhat config parseable.
+ */
+const loadDefaultNamedAccounts = (): NamedAccountsMap => {
+  try {
+    const deployV3 = require('@aave/deploy-v3') as {
+      DEFAULT_NAMED_ACCOUNTS?: NamedAccountsMap;
+    };
+    return deployV3.DEFAULT_NAMED_ACCOUNTS ?? FALLBACK_NAMED_ACCOUNTS;
+  } catch (_error) {
+    return FALLBACK_NAMED_ACCOUNTS;
+  }
+};
+
+/**
+ * Returns optional external deploy artifacts only when the package exists.
+ */
+const loadExternalContracts = (): ExternalContractConfig[] => {
+  try {
+    require.resolve('@aave/deploy-v3/dist/deploy');
+    return [
+      {
+        artifacts: './temp-artifacts',
+        deploy: 'node_modules/@aave/deploy-v3/dist/deploy',
+      },
+    ];
+  } catch (_error) {
+    return [];
+  }
+};
+
+const DEFAULT_NAMED_ACCOUNTS = loadDefaultNamedAccounts();
+const WALLET_ACCOUNTS = loadWalletAccounts();
+const EXTERNAL_CONTRACTS = loadExternalContracts();
 
 const DEFAULT_BLOCK_GAS_LIMIT = 12450000;
 const HARDFORK = 'london';
@@ -69,7 +119,7 @@ const hardhatConfig = {
       throwOnCallFailures: true,
       forking: buildForkConfig(),
       allowUnlimitedContractSize: true,
-      accounts: accounts.map(({ secretKey, balance }: { secretKey: string; balance: string }) => ({
+      accounts: WALLET_ACCOUNTS.map(({ secretKey, balance }) => ({
         privateKey: secretKey,
         balance,
       })),
@@ -88,12 +138,7 @@ const hardhatConfig = {
     ...DEFAULT_NAMED_ACCOUNTS,
   },
   external: {
-    contracts: [
-      {
-        artifacts: './temp-artifacts',
-        deploy: 'node_modules/@aave/deploy-v3/dist/deploy',
-      },
-    ],
+    contracts: EXTERNAL_CONTRACTS,
   },
 };
 

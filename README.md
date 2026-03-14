@@ -97,6 +97,24 @@ console.log(PoolV3Artifact.abi)
 
 The repository uses Docker Compose to manage sensitive keys and load the configuration. Prior to any action like test or deploy, you must run `docker-compose up` to start the `contracts-env` container, and then connect to the container console via `docker-compose exec contracts-env bash`.
 
+### Local Tooling Isolation (Crest Workspace)
+
+In the Crest monorepo, treat `contracts/lib/aave-v3-core` as an isolated infra package.
+Install and run commands from this directory so Hardhat resolves to the pinned local v2 toolchain.
+
+```bash
+cd contracts/lib/aave-v3-core
+bun install
+bun run hardhat --version
+bun run hardhat --config hardhat.config.ts help
+```
+
+Important notes:
+
+- Always run Hardhat commands from `contracts/lib/aave-v3-core`.
+- Prefer `bun run hardhat ...` instead of global `hardhat`/`bunx hardhat`.
+- Keep root app runtime choices (modern Bun/TS) independent from this package's legacy Hardhat setup.
+
 Follow the next steps to setup the repository:
 
 - Install `docker` and `docker-compose`

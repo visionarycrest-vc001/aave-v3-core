@@ -5,9 +5,15 @@ import { tEthereumAddress, tStringTokenSmallUnits } from './types';
 import { getContract } from '@aave/deploy-v3';
 import { impersonateAccountsHardhat } from './misc-utils';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
-import { InitializableImmutableAdminUpgradeabilityProxy } from '../types';
 
 declare var hre: HardhatRuntimeEnvironment;
+
+// Structural proxy type avoids requiring generated ../types declarations.
+type InitializableImmutableAdminUpgradeabilityProxy = ethers.Contract & {
+  callStatic: {
+    implementation: () => Promise<string>;
+  };
+};
 
 export const convertToCurrencyDecimals = async (tokenAddress: tEthereumAddress, amount: string) => {
   const token = await getContract('IERC20Detailed', tokenAddress);
