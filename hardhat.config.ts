@@ -1,5 +1,8 @@
 import { COVERAGE_CHAINID, HARDHAT_CHAINID } from './helpers/constants';
 import { buildForkConfig } from './helper-hardhat-config';
+import { existsSync } from 'fs';
+import path from 'path';
+import { task } from 'hardhat/config';
 
 import 'dotenv/config';
 
@@ -9,6 +12,14 @@ import '@tenderly/hardhat-tenderly';
 import 'hardhat-contract-sizer';
 import 'hardhat-dependency-compiler';
 import '@nomicfoundation/hardhat-chai-matchers';
+
+/**
+ * Some deploy-v3 post-deploy hooks reference optional tasks that are not present
+ * in this vendored workspace. Define a no-op shim so fixture deployment can finish.
+ */
+task('disable-faucet-native-testnets', 'No-op shim for local fixture runs').setAction(async () => {
+  return;
+});
 
 type NamedAccountsMap = Record<string, { default: number | string }>;
 type WalletAccount = { secretKey: string; balance: string };
@@ -50,11 +61,18 @@ const loadDefaultNamedAccounts = (): NamedAccountsMap => {
  */
 const loadExternalContracts = (): ExternalContractConfig[] => {
   try {
-    require.resolve('@aave/deploy-v3/dist/deploy');
+    // Resolve from package root so nested folder resolution works on Windows.
+    const deployV3PackageJson = require.resolve('@aave/deploy-v3/package.json');
+    const deployV3Root = path.dirname(deployV3PackageJson);
+    const deployScriptsPath = path.join(deployV3Root, 'dist', 'deploy');
+    if (!existsSync(deployScriptsPath)) {
+      return [];
+    }
+
     return [
       {
         artifacts: './temp-artifacts',
-        deploy: 'node_modules/@aave/deploy-v3/dist/deploy',
+        deploy: deployScriptsPath,
       },
     ];
   } catch (_error) {

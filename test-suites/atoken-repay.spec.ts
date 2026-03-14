@@ -1,5 +1,4 @@
-import { MockATokenRepayment } from './../types/mocks/tokens/MockATokenRepayment';
-import { MockATokenRepayment__factory } from './../types/factories/mocks/tokens/MockATokenRepayment__factory';
+import { MockATokenRepayment, MockATokenRepayment__factory } from '../types';
 import {
   waitForTx,
   evmSnapshot,

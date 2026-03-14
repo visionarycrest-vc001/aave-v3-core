@@ -203,7 +203,7 @@ const executeAction = async (action: Action, users: SignerWithAddress[], testEnv
     case 'repay':
       {
         const { amount, timeTravel, sendValue } = action.args;
-        let { onBehalfOf: onBehalfOfIndex } = action.args;
+        const { onBehalfOf: onBehalfOfIndex } = action.args;
 
         if (!amount || amount === '') {
           throw `Invalid amount to repay into the ${reserve} reserve`;
@@ -237,7 +237,7 @@ const executeAction = async (action: Action, users: SignerWithAddress[], testEnv
     case 'repayWithPermit':
       {
         const { amount, borrowRateMode, sendValue, deadline } = action.args;
-        let { onBehalfOf: onBehalfOfIndex } = action.args;
+        const { onBehalfOf: onBehalfOfIndex } = action.args;
 
         if (!amount || amount === '') {
           throw `Invalid amount to repay into the ${reserve} reserve`;

@@ -1359,7 +1359,7 @@ export const calcExpectedUsageRatios = (
     ? BigNumber.from(0)
     : totalDebt.rayDiv(availableLiquidity.add(totalDebt));
 
-  let supplyUsageRatio = totalDebt.eq(0)
+  const supplyUsageRatio = totalDebt.eq(0)
     ? BigNumber.from(0)
     : totalDebt.rayDiv(totalLiquidity.add(totalDebt));
 

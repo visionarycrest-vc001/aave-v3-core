@@ -10,7 +10,7 @@ import './helpers/utils/wadraymath';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 import { waitForTx, increaseTime } from '@aave/deploy-v3';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('Pool Liquidation: Liquidates borrows in eMode through interest', (testEnv: TestEnv) => {
   const { INVALID_HF } = ProtocolErrors;

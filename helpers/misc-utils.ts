@@ -1,7 +1,7 @@
 import { Wallet, BigNumber } from 'ethers';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 export const createRandomAddress = () => Wallet.createRandom().address;
 
@@ -27,9 +27,8 @@ export const impersonateAccountsHardhat = async (accounts: string[]) => {
   if (process.env.TENDERLY === 'true') {
     return;
   }
-  // eslint-disable-next-line no-restricted-syntax
+
   for (const account of accounts) {
-    // eslint-disable-next-line no-await-in-loop
     await hre.network.provider.request({
       method: 'hardhat_impersonateAccount',
       params: [account],

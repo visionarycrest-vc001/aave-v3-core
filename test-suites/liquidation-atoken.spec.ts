@@ -10,7 +10,7 @@ import { makeSuite } from './helpers/make-suite';
 import { waitForTx } from '@aave/deploy-v3';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('Pool Liquidation: Liquidator receiving aToken', (testEnv) => {
   const {

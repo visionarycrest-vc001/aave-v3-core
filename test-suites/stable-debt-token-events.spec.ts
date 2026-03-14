@@ -49,10 +49,9 @@ const increaseSupplyIndex = async (
 
   await collateralToken
     .connect(depositor.signer)
-    ['mint(address,uint256)'](
-      depositor.address,
-      await convertToCurrencyDecimals(collateralToken.address, '10000000')
-    );
+    [
+      'mint(address,uint256)'
+    ](depositor.address, await convertToCurrencyDecimals(collateralToken.address, '10000000'));
   await collateralToken.connect(depositor.signer).approve(pool.address, MAX_UINT_AMOUNT);
   await pool
     .connect(depositor.signer)
@@ -151,7 +150,7 @@ makeSuite('StableDebtToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, stableDebtDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await stableDebtDai.balanceOf(alice.address);
+    const aliceBalanceBefore = await stableDebtDai.balanceOf(alice.address);
 
     log('- Alice supplies 1000 WETH');
     await supply(pool, alice, weth.address, '100000', alice.address, false);
@@ -237,8 +236,8 @@ makeSuite('StableDebtToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, stableDebtDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await stableDebtDai.balanceOf(alice.address);
-    let bobBalanceBefore = await stableDebtDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await stableDebtDai.balanceOf(alice.address);
+    const bobBalanceBefore = await stableDebtDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 WETH');
     await supply(pool, alice, weth.address, '1000', alice.address, false);
@@ -352,8 +351,8 @@ makeSuite('StableDebtToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, stableDebtDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await stableDebtDai.balanceOf(alice.address);
-    let bobBalanceBefore = await stableDebtDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await stableDebtDai.balanceOf(alice.address);
+    const bobBalanceBefore = await stableDebtDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 WETH');
     await supply(pool, alice, weth.address, '1000', alice.address, false);

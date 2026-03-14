@@ -1,4 +1,4 @@
-import { MockATokenRepayment } from './../types/mocks/tokens/MockATokenRepayment';
+import { MockATokenRepayment } from '../types/mocks/tokens/MockATokenRepayment';
 import { waitForTx, increaseTime, ZERO_ADDRESS } from '@aave/deploy-v3';
 import { expect } from 'chai';
 import { BigNumber, utils } from 'ethers';
@@ -7,7 +7,7 @@ import { convertToCurrencyDecimals } from '../helpers/contracts-helpers';
 import { RateMode } from '../helpers/types';
 import { makeSuite } from './helpers/make-suite';
 import { getATokenEvent, getVariableDebtTokenEvent } from './helpers/utils/tokenization-events';
-import { MockATokenRepayment__factory } from '../types';
+import { MockATokenRepayment__factory } from '../types/index';
 
 makeSuite('AToken: Mint and Burn Event Accounting', (testEnv) => {
   let firstDaiDeposit;
@@ -20,7 +20,7 @@ makeSuite('AToken: Mint and Burn Event Accounting', (testEnv) => {
   let firstDaiBorrow;
   let secondDaiBorrow;
   let accruedDebt1: BigNumber = BigNumber.from(0);
-  let accruedDebt2: BigNumber = BigNumber.from(0);
+  const accruedDebt2: BigNumber = BigNumber.from(0);
   let accruedDebt3: BigNumber = BigNumber.from(0);
   let aTokenRepayImpl: MockATokenRepayment;
 
@@ -141,10 +141,9 @@ makeSuite('AToken: Mint and Burn Event Accounting', (testEnv) => {
     await waitForTx(
       await weth
         .connect(borrower.signer)
-        ['mint(address,uint256)'](
-          borrower.address,
-          await convertToCurrencyDecimals(weth.address, '20000')
-        )
+        [
+          'mint(address,uint256)'
+        ](borrower.address, await convertToCurrencyDecimals(weth.address, '20000'))
     );
 
     // approve protocol to access the borrower wallet

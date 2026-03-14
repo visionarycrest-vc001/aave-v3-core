@@ -38,7 +38,7 @@ import { timeLatest } from '../../helpers/misc-utils';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 import { BigNumber } from '@ethersproject/bignumber';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 const { expect } = chai;
 

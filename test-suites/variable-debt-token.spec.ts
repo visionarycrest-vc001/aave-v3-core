@@ -18,7 +18,7 @@ import { VariableDebtToken__factory } from '../types';
 import './helpers/utils/wadraymath';
 import { getVariableDebtTokenEvent } from './helpers/utils/tokenization-events';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('VariableDebtToken', (testEnv: TestEnv) => {
   const { CALLER_MUST_BE_POOL, INVALID_MINT_AMOUNT, INVALID_BURN_AMOUNT, CALLER_NOT_POOL_ADMIN } =

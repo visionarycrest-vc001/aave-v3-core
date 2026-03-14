@@ -1,0 +1,40 @@
+{
+  "description": "TypeScript baseline snapshot for contracts/lib/aave-v3-core subproject",
+  "recorded_at": "2026-03-14",
+  "typescript_version": "4.9.3",
+  "tsconfig": "tsconfig.json",
+  "command": "tsc --noEmit -p tsconfig.json",
+  "result": {
+    "exit_code": 2,
+    "total_diagnostics": 16,
+    "excluded_diagnostics": 16,
+    "actionable_diagnostics": 0,
+    "files_resolved": 1158,
+    "excluded_breakdown": {
+      "TS2307_missing_modules": 16,
+      "TS7016_missing_declarations": 0,
+      "matcher_typing_gaps": 0
+    }
+  },
+  "compiler_options_summary": {
+    "target": "es2019",
+    "module": "commonjs",
+    "strict": true,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "types": ["node", "mocha", "chai", "hardhat"]
+  },
+  "included_dirs": ["./scripts", "./test-suites", "./tasks", "./helpers"],
+  "explicit_files": [
+    "./hardhat.config.ts",
+    "node_modules/@nomiclabs/hardhat-etherscan/src/type-extensions.ts",
+    "node_modules/hardhat-gas-reporter/src/type-extensions.ts"
+  ],
+  "test_spec_count": 61,
+  "helper_file_count": 9,
+  "excluded_error_categories": {
+    "TS2307_missing_modules": "Unrelated missing module imports (e.g. @aave/deploy-v3 internal paths not installed)",
+    "matcher_typings": "Custom chai/hardhat matcher typing gaps (e.g. to.be.revertedWith)"
+  },
+  "notes": "16 TS2307 errors from missing generated typechain types (only exist after `hardhat compile`). All excluded. 0 actionable errors. skipLibCheck: true suppresses .d.ts issues. noImplicitAny: false suppresses 633 latent implicit-any diagnostics in test files."
+}

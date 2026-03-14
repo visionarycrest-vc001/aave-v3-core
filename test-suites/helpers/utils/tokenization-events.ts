@@ -330,7 +330,7 @@ export const variableBorrow = async (
     user.signer
   );
 
-  let previousIndex = await variableDebtToken.getPreviousIndex(onBehalfOf);
+  const previousIndex = await variableDebtToken.getPreviousIndex(onBehalfOf);
 
   const tx = await pool
     .connect(user.signer)

@@ -32,7 +32,7 @@ import { parseUnits } from 'ethers/lib/utils';
 import { getReserveData, getUserData } from './helpers/utils/helpers';
 import { calcExpectedStableDebtTokenBalance } from './helpers/utils/calculations';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('Pool: L2 functions', (testEnv: TestEnv) => {
   const {
@@ -218,12 +218,9 @@ makeSuite('Pool: L2 functions', (testEnv: TestEnv) => {
     await usdc.connect(user1.signer).approve(l2Pool.address, MAX_UINT_AMOUNT);
     await l2Pool
       .connect(user1.signer)
-      ['supply(address,uint256,address,uint16)'](
-        usdc.address,
-        borrowAmount.mul(10),
-        user1.address,
-        referralCode
-      );
+      [
+        'supply(address,uint256,address,uint16)'
+      ](usdc.address, borrowAmount.mul(10), user1.address, referralCode);
 
     const encoded = await encoder.encodeBorrowParams(
       usdc.address,

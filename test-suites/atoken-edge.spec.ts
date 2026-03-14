@@ -9,7 +9,7 @@ import { topUpNonPayableWithEther } from './helpers/utils/funds';
 import { evmRevert, evmSnapshot, waitForTx } from '@aave/deploy-v3';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('AToken: Edge cases', (testEnv: TestEnv) => {
   const {
@@ -36,10 +36,9 @@ makeSuite('AToken: Edge cases', (testEnv: TestEnv) => {
     await waitForTx(
       await dai
         .connect(users[0].signer)
-        ['mint(address,uint256)'](
-          users[0].address,
-          await convertToCurrencyDecimals(dai.address, '1000')
-        )
+        [
+          'mint(address,uint256)'
+        ](users[0].address, await convertToCurrencyDecimals(dai.address, '1000'))
     );
     await waitForTx(await dai.connect(users[0].signer).approve(pool.address, MAX_UINT_AMOUNT));
     await waitForTx(

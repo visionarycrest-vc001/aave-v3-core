@@ -13,12 +13,21 @@
 
 echo "[BASH] Setting up testnet environment"
 
+# Route hardhat invocations through Volta when available so local test commands
+# consistently use the pinned Node runtime.
+VOLTA_EXE="/c/Program Files/Volta/volta.exe"
+if [ -x "$VOLTA_EXE" ]; then
+  hardhat() {
+    "$VOLTA_EXE" run npm run hardhat -- "$@"
+  }
+fi
+
 if [ ! "$COVERAGE" = true ]; then
-    # remove hardhat and artifacts cache
-    npm run ci:clean
+    # remove hardhat and artifacts cache using Bun for cross-platform consistency
+    bun run ci:clean
 
     # compile @aave/core-v3 contracts
-    npm run compile
+    SKIP_LOAD=true hardhat compile
 else
     echo "[BASH] Skipping compilation to keep coverage artifacts"
 fi

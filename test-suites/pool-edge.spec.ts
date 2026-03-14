@@ -36,7 +36,7 @@ import {
 } from './helpers/utils/calculations';
 import { getReserveData } from './helpers/utils/helpers';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 // Setup function to have 1 user with DAI deposits, and another user with WETH collateral
 // and DAI borrowings at an indicated borrowing mode
@@ -69,10 +69,9 @@ const setupPositions = async (testEnv: TestEnv, borrowingMode: RateMode) => {
   // mints WETH to borrower
   await weth
     .connect(borrower.signer)
-    ['mint(address,uint256)'](
-      borrower.address,
-      await convertToCurrencyDecimals(weth.address, '1000')
-    );
+    [
+      'mint(address,uint256)'
+    ](borrower.address, await convertToCurrencyDecimals(weth.address, '1000'));
 
   // approve protocol to access the borrower wallet
   await weth.connect(borrower.signer).approve(pool.address, MAX_UINT_AMOUNT);
@@ -635,7 +634,7 @@ makeSuite('Pool: Edge cases', (testEnv: TestEnv) => {
     expect(await configurator.connect(poolAdmin.signer).initReserves(initInputParams));
     const reservesListAfterInit = await pool.connect(configurator.signer).getReservesList();
 
-    let occurrences = reservesListAfterInit.filter((v) => v == mockToken.address).length;
+    const occurrences = reservesListAfterInit.filter((v) => v == mockToken.address).length;
     expect(occurrences).to.be.eq(1, 'Asset has multiple occurrences in the reserves list');
 
     expect(reservesListAfterInit.length).to.be.eq(
@@ -699,7 +698,7 @@ makeSuite('Pool: Edge cases', (testEnv: TestEnv) => {
     );
 
     // Get the current number of reserves
-    let numberOfReserves = (await mockPool.getReservesList()).length;
+    const numberOfReserves = (await mockPool.getReservesList()).length;
 
     // Set the limit
     expect(await mockPool.setMaxNumberOfReserves(numberOfReserves + 1));

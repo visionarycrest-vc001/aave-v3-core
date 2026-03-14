@@ -10,7 +10,7 @@ import { convertToCurrencyDecimals } from '../helpers/contracts-helpers';
 import { waitForTx, evmSnapshot, evmRevert } from '@aave/deploy-v3';
 import { topUpNonPayableWithEther } from './helpers/utils/funds';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('ValidationLogic: Edge cases', (testEnv: TestEnv) => {
   const {

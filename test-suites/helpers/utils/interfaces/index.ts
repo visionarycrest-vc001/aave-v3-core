@@ -11,9 +11,9 @@ export interface UserReserveData {
   liquidityRate: BigNumber;
   stableBorrowRate: BigNumber;
   stableRateLastUpdated: BigNumber;
-  usageAsCollateralEnabled: Boolean;
+  usageAsCollateralEnabled: boolean;
   walletBalance: BigNumber;
-  [key: string]: BigNumber | string | Boolean;
+  [key: string]: BigNumber | string | boolean;
 }
 
 export interface ReserveData {

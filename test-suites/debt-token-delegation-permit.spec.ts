@@ -13,7 +13,7 @@ import { getTestWallets } from './helpers/utils/wallets';
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 import { ProtocolErrors } from '../helpers/types';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('DebtToken: Permit Delegation', (testEnv: TestEnv) => {
   let snapId;

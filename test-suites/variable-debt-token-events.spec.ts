@@ -51,10 +51,9 @@ const increaseSupplyIndex = async (
 
   await collateralToken
     .connect(depositor.signer)
-    ['mint(address,uint256)'](
-      depositor.address,
-      await convertToCurrencyDecimals(collateralToken.address, '10000000')
-    );
+    [
+      'mint(address,uint256)'
+    ](depositor.address, await convertToCurrencyDecimals(collateralToken.address, '10000000'));
   await collateralToken.connect(depositor.signer).approve(pool.address, MAX_UINT_AMOUNT);
   await pool
     .connect(depositor.signer)
@@ -167,7 +166,7 @@ makeSuite('VariableDebtToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, variableDebtDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await variableDebtDai.balanceOf(alice.address);
+    const aliceBalanceBefore = await variableDebtDai.balanceOf(alice.address);
 
     log('- Alice supplies 1000 WETH');
     await supply(pool, alice, weth.address, '1000', alice.address, false);
@@ -253,8 +252,8 @@ makeSuite('VariableDebtToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, variableDebtDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await variableDebtDai.balanceOf(alice.address);
-    let bobBalanceBefore = await variableDebtDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await variableDebtDai.balanceOf(alice.address);
+    const bobBalanceBefore = await variableDebtDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 WETH');
     await supply(pool, alice, weth.address, '1000', alice.address, false);
@@ -368,8 +367,8 @@ makeSuite('VariableDebtToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, variableDebtDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await variableDebtDai.balanceOf(alice.address);
-    let bobBalanceBefore = await variableDebtDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await variableDebtDai.balanceOf(alice.address);
+    const bobBalanceBefore = await variableDebtDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 WETH');
     await supply(pool, alice, weth.address, '1000', alice.address, false);

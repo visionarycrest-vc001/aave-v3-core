@@ -7,6 +7,8 @@
     "outDir": "dist",
     "noImplicitAny": false,
     "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": ["node", "mocha", "chai", "hardhat"],
     "declaration": true,
     "declarationDir": "./types"
   },

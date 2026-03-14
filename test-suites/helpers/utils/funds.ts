@@ -7,7 +7,7 @@ export const topUpNonPayableWithEther = async (
   amount: BigNumber
 ) => {
   let selfdestructContract;
-  let factory = new SelfdestructTransfer__factory(holder);
+  const factory = new SelfdestructTransfer__factory(holder);
   for (const account of accounts) {
     selfdestructContract = await factory.deploy();
     await selfdestructContract.deployed();

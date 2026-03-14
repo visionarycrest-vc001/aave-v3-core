@@ -287,7 +287,7 @@ makeSuite('Pool: FlashLoan', (testEnv: TestEnv) => {
     let wethFlashLoanEnabled = await helpersContract.getFlashLoanEnabled(weth.address);
     expect(wethFlashLoanEnabled).to.be.equal(false);
 
-    let reserveData = await helpersContract.getReserveData(weth.address);
+    const reserveData = await helpersContract.getReserveData(weth.address);
 
     const totalLiquidityBefore = reserveData.totalAToken;
 
@@ -394,7 +394,7 @@ makeSuite('Pool: FlashLoan', (testEnv: TestEnv) => {
 
     let reserveData = await helpersContract.getReserveData(weth.address);
 
-    let totalLiquidityBefore = reserveData.totalAToken;
+    const totalLiquidityBefore = reserveData.totalAToken;
 
     const borrowAmount = ethers.utils.parseEther('0.0571');
 
@@ -438,10 +438,9 @@ makeSuite('Pool: FlashLoan', (testEnv: TestEnv) => {
     // repays debt for later, so no interest accrue
     await weth
       .connect(caller.signer)
-      ['mint(address,uint256)'](
-        caller.address,
-        await convertToCurrencyDecimals(weth.address, '1000')
-      );
+      [
+        'mint(address,uint256)'
+      ](caller.address, await convertToCurrencyDecimals(weth.address, '1000'));
     await weth.connect(caller.signer).approve(pool.address, MAX_UINT_AMOUNT);
     await pool.connect(caller.signer).repay(weth.address, MAX_UINT_AMOUNT, 2, caller.address);
   });
@@ -631,7 +630,7 @@ makeSuite('Pool: FlashLoan', (testEnv: TestEnv) => {
     expect(await configurator.setReserveStableRateBorrowing(usdc.address, false));
     expect(await configurator.setReserveBorrowing(usdc.address, false));
 
-    let usdcConfiguration = await helpersContract.getReserveConfigurationData(usdc.address);
+    const usdcConfiguration = await helpersContract.getReserveConfigurationData(usdc.address);
     expect(usdcConfiguration.borrowingEnabled).to.be.equal(false);
 
     await weth

@@ -116,7 +116,7 @@ makeSuite('PoolAddressesProvider', (testEnv: TestEnv) => {
       .to.emit(addressesProvider, 'AddressSet')
       .withArgs(convertibleAddressId, oldNonProxiedAddress, mockConvertibleAddress);
 
-    let registeredAddress = await addressesProvider.getAddress(convertibleAddressId);
+    const registeredAddress = await addressesProvider.getAddress(convertibleAddressId);
     expect(registeredAddress).to.be.eq(mockConvertibleAddress);
     await expect(getProxyImplementation(addressesProvider.address, registeredAddress)).to.be
       .reverted;

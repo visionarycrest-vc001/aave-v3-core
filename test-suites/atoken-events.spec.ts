@@ -12,7 +12,6 @@ import { TransactionReceipt } from '@ethersproject/providers';
 import { MAX_UINT_AMOUNT } from '../helpers/constants';
 import { convertToCurrencyDecimals } from '../helpers/contracts-helpers';
 import { RateMode } from '../helpers/types';
-import { Pool, AToken } from '../types';
 import { makeSuite, SignerWithAddress, TestEnv } from './helpers/make-suite';
 import {
   supply,
@@ -44,7 +43,7 @@ const printBalance = async (name: string, aToken: any, userAddress: string) => {
 };
 
 const increaseSupplyIndex = async (
-  pool: Pool,
+  pool: TestEnv['pool'],
   borrower: SignerWithAddress,
   collateral: string,
   assetToIncrease: string
@@ -54,10 +53,9 @@ const increaseSupplyIndex = async (
 
   await collateralToken
     .connect(borrower.signer)
-    ['mint(address,uint256)'](
-      borrower.address,
-      await convertToCurrencyDecimals(collateralToken.address, '10000000')
-    );
+    [
+      'mint(address,uint256)'
+    ](borrower.address, await convertToCurrencyDecimals(collateralToken.address, '10000000'));
   await collateralToken.connect(borrower.signer).approve(pool.address, MAX_UINT_AMOUNT);
   await pool
     .connect(borrower.signer)
@@ -83,7 +81,7 @@ const increaseSupplyIndex = async (
   await advanceTimeAndBlock(10000000000);
 };
 
-const updateBalances = (balances: any, aToken: AToken, receipt: TransactionReceipt) => {
+const updateBalances = (balances: any, aToken: TestEnv['aDai'], receipt: TransactionReceipt) => {
   let events = getATokenEvent(aToken, receipt, 'Transfer');
   for (const ev of events) {
     if (ev.from == ZERO_ADDRESS || ev.to == ZERO_ADDRESS) continue;
@@ -150,8 +148,8 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
 
     let rcpt;
     let balanceTransferEv;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 DAI');
     rcpt = await supply(pool, alice, dai.address, '1000', alice.address, DEBUG);
@@ -231,8 +229,8 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
 
     let rcpt;
     let balanceTransferEv;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 DAI');
     rcpt = await supply(pool, alice, dai.address, '1000', alice.address, DEBUG);
@@ -330,8 +328,8 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
 
     let rcpt;
     let balanceTransferEv;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 DAI');
     rcpt = await supply(pool, alice, dai.address, '1000', alice.address, DEBUG);
@@ -420,8 +418,8 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
 
     let rcpt;
     let balanceTransferEv;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
 
     log('- Alice supplies 1000 DAI');
     rcpt = await supply(pool, alice, dai.address, '1000', alice.address, DEBUG);
@@ -516,8 +514,8 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, aDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
 
     log('- Alice supplies 300000 DAI');
     rcpt = await supply(pool, alice, dai.address, '300000', alice.address, DEBUG);
@@ -562,8 +560,8 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, aDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
 
     log('- Bob supplies 1000 DAI');
     rcpt = await supply(pool, bob, dai.address, '1000', bob.address, DEBUG);
@@ -608,9 +606,9 @@ makeSuite('AToken: Events', (testEnv: TestEnv) => {
     const { pool, dai, aDai, weth } = testEnv;
 
     let rcpt;
-    let aliceBalanceBefore = await aDai.balanceOf(alice.address);
-    let bobBalanceBefore = await aDai.balanceOf(bob.address);
-    let eveBalanceBefore = await aDai.balanceOf(eve.address);
+    const aliceBalanceBefore = await aDai.balanceOf(alice.address);
+    const bobBalanceBefore = await aDai.balanceOf(bob.address);
+    const eveBalanceBefore = await aDai.balanceOf(eve.address);
 
     log('- Alice supplies 1000 DAI');
     rcpt = await supply(pool, alice, dai.address, '1000', alice.address, DEBUG);

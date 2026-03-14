@@ -557,7 +557,7 @@ makeSuite('Isolation mode', (testEnv: TestEnv) => {
     // borrow with health factor just above 1
     const userGlobalData = await pool.getUserAccountData(users[5].address);
     const daiPrice = await oracle.getAssetPrice(dai.address);
-    let amountDAIToBorrow = await convertToCurrencyDecimals(
+    const amountDAIToBorrow = await convertToCurrencyDecimals(
       dai.address,
       userGlobalData.availableBorrowsBase.div(daiPrice.toString()).percentMul(9999).toString()
     );

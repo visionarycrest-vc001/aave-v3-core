@@ -12,7 +12,7 @@ import {
 } from '@aave/deploy-v3';
 import './helpers/utils/wadraymath';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 
 makeSuite('Pool: liquidity indexes misc tests', (testEnv: TestEnv) => {
   const TOTAL_PREMIUM = 9;

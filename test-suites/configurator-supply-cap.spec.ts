@@ -25,8 +25,8 @@ makeSuite('PoolConfigurator: Supply Cap', (testEnv: TestEnv) => {
   it('Reserves should initially have supply cap disabled (supplyCap = 0)', async () => {
     const { dai, usdc, helpersContract } = testEnv;
 
-    let usdcSupplyCap = (await helpersContract.getReserveCaps(usdc.address)).supplyCap;
-    let daiSupplyCap = (await helpersContract.getReserveCaps(dai.address)).supplyCap;
+    const usdcSupplyCap = (await helpersContract.getReserveCaps(usdc.address)).supplyCap;
+    const daiSupplyCap = (await helpersContract.getReserveCaps(dai.address)).supplyCap;
 
     expect(usdcSupplyCap).to.be.equal('0');
     expect(daiSupplyCap).to.be.equal('0');

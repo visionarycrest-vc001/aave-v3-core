@@ -58,7 +58,7 @@ export const getReserveData = async (
     ? BigNumber.from(0)
     : totalDebt.rayDiv(availableLiquidity.add(totalDebt));
 
-  let supplyUsageRatio = totalDebt.eq(0)
+  const supplyUsageRatio = totalDebt.eq(0)
     ? BigNumber.from(0)
     : totalDebt.rayDiv(totalLiquidity.add(totalDebt));
 
@@ -148,7 +148,7 @@ export const matchEvent = (
   if (events != undefined) {
     // match name from list of events in eventContract, when found, compute the sigHash
     let sigHash: string | undefined;
-    for (let contractEvent of Object.keys(eventContract.interface.events)) {
+    for (const contractEvent of Object.keys(eventContract.interface.events)) {
       if (contractEvent.startsWith(name) && contractEvent.charAt(name.length) == '(') {
         sigHash = utils.keccak256(utils.toUtf8Bytes(contractEvent));
         break;
@@ -163,7 +163,7 @@ export const matchEvent = (
 
     // Find the given event in the emitted logs
     let invalidParamsButExists = false;
-    for (let emittedEvent of events) {
+    for (const emittedEvent of events) {
       // If we find one with the correct sigHash, check if it is the one we're looking for
       if (emittedEvent.topics[0] == sigHash) {
         // If an emitter address is passed, validate that this is indeed the correct emitter, if not, continue
@@ -193,8 +193,8 @@ export const matchEvent = (
                 break;
               }
             } else if (event.args[i].constructor == Array) {
-              let params = event.args[i];
-              let expected = expectedArgs[i];
+              const params = event.args[i];
+              const expected = expectedArgs[i];
               for (let j = 0; j < params.length; j++) {
                 if (BigNumber.isBigNumber(params[j])) {
                   if (!params[j].eq(BigNumber.from(expected[j]))) {

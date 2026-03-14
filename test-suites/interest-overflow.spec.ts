@@ -21,7 +21,7 @@ import {
 import { HardhatRuntimeEnvironment } from 'hardhat/types';
 import { evmSnapshot, evmRevert, increaseTime } from '@aave/deploy-v3';
 
-declare var hre: HardhatRuntimeEnvironment;
+declare let hre: HardhatRuntimeEnvironment;
 makeSuite('Interest Rate and Index Overflow', (testEnv) => {
   const { SAFECAST_UINT128_OVERFLOW } = ProtocolErrors;
 
@@ -40,10 +40,10 @@ makeSuite('Interest Rate and Index Overflow', (testEnv) => {
       '18'
     );
 
-    let stableDebtTokenImplementation = await new StableDebtToken__factory(
+    const stableDebtTokenImplementation = await new StableDebtToken__factory(
       await getFirstSigner()
     ).deploy(pool.address);
-    let variableDebtTokenImplementation = await new VariableDebtToken__factory(
+    const variableDebtTokenImplementation = await new VariableDebtToken__factory(
       await getFirstSigner()
     ).deploy(pool.address);
     const aTokenImplementation = await new AToken__factory(await getFirstSigner()).deploy(
@@ -55,7 +55,7 @@ makeSuite('Interest Rate and Index Overflow', (testEnv) => {
     ).deploy(addressesProvider.address, 0, 0, 0, 0, 0, 0);
 
     // Init the reserve
-    let initInputParams: {
+    const initInputParams: {
       aTokenImpl: string;
       stableDebtTokenImpl: string;
       variableDebtTokenImpl: string;
